@@ -1,0 +1,107 @@
+@import "tailwindcss";
+
+/* Task Manager+ dark theme tokens (from the app's ui/app/globals.css) */
+:root {
+  color-scheme: dark;
+  --canvas: #07080a;
+  --surface: #0d0d0d;
+  --card: #121212;
+  --hover: #17181a;
+  --hairline: #242728;
+  --ink: #f4f4f6;
+  --body: #cdcdcd;
+  --mute: #9c9c9d;
+  --ash: #6a6b6c;
+  --blue: #57c1ff;
+  --red: #ff6161;
+  --green: #59d499;
+  --yellow: #ffc533;
+  --lime: #b8f35a;
+  --neutral: #d3d3d4;
+}
+
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-card: var(--card);
+  --color-hover: var(--hover);
+  --color-hairline: var(--hairline);
+  --color-ink: var(--ink);
+  --color-body: var(--body);
+  --color-mute: var(--mute);
+  --color-ash: var(--ash);
+  --color-blue: var(--blue);
+  --color-red: var(--red);
+  --color-green: var(--green);
+  --color-yellow: var(--yellow);
+  --color-lime: var(--lime);
+  --color-neutral: var(--neutral);
+  --font-sans: var(--font-inter);
+  --font-mono: var(--font-mono);
+}
+
+html {
+  background: var(--canvas);
+}
+
+body {
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: var(--font-inter), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--lime);
+  color: #0b0c0a;
+}
+
+:focus-visible {
+  outline: 2px solid var(--lime);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* Lenis */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+/* Aurora: the video's glow, a lit band at the bottom of a section */
+.aurora {
+  position: absolute;
+  inset: auto -20% 0 -20%;
+  height: 70%;
+  pointer-events: none;
+  background:
+    radial-gradient(42% 60% at 50% 100%, rgba(184, 243, 90, 0.55), transparent 70%),
+    radial-gradient(55% 70% at 35% 100%, rgba(89, 212, 153, 0.45), transparent 72%),
+    radial-gradient(60% 80% at 68% 100%, rgba(87, 193, 255, 0.5), transparent 72%),
+    radial-gradient(80% 90% at 50% 105%, rgba(59, 75, 255, 0.45), transparent 75%);
+  filter: saturate(1.1);
+  animation: aurora-drift 14s ease-in-out infinite alternate;
+}
+
+@keyframes aurora-drift {
+  from { transform: translateX(-3%) scaleY(1); }
+  to { transform: translateX(3%) scaleY(1.08); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aurora { animation: none; }
+}
+
+/* anchor targets clear the floating nav */
+section[id] {
+  scroll-margin-top: 5rem;
+}
+
+a,
+button,
+summary {
+  touch-action: manipulation;
+}
