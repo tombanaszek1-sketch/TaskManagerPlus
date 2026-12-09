@@ -36,5 +36,7 @@ $exe = Join-Path $dist "TaskManagerPlus-$version.exe"
 Copy-Item target/release/taskmanagerplus.exe $exe -Force
 $zip = Join-Path $dist "TaskManagerPlus-$version.zip"
 Compress-Archive -Path $exe -DestinationPath $zip -Force
-Get-FileHash $exe, $zip -Algorithm SHA256 | ForEach-Object { "$($_.Hash.ToLower())  $(Split-Path $_.Path -Leaf)" } | Set-Content (Join-Path $dist 'SHA256SUMS.txt') -Encoding ascii
+# LF line endings, so `sha256sum -c SHA256SUMS.txt` also works on Linux and in Git Bash.
+$sums = (Get-FileHash $exe, $zip -Algorithm SHA256 | ForEach-Object { "$($_.Hash.ToLower())  $(Split-Path $_.Path -Leaf)" }) -join "`n"
+[IO.File]::WriteAllText((Join-Path $dist 'SHA256SUMS.txt'), "$sums`n")
 Get-Content (Join-Path $dist 'SHA256SUMS.txt')
