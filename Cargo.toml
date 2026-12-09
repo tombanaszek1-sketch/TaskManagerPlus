@@ -1,0 +1,32 @@
+[package]
+name = "taskmanagerplus"
+version = "2.0.0"
+edition = "2024"
+description = "Lightweight task manager for Windows with temperatures, a game overlay with FPS, history and a security check"
+license = "MIT"
+repository = "https://github.com/tombanaszek1-sketch/TaskManagerPlus"
+readme = "README.md"
+keywords = ["task-manager", "system-monitor", "windows", "hardware-monitor", "fps"]
+categories = ["gui"]
+
+[dependencies]
+eframe = { version = "0.38.0", default-features = false, features = ["glow", "default_fonts"] }
+egui_extras = { version = "0.38.0", features = ["image", "svg"] }
+global-hotkey = "0.11.0"
+image = { version = "0.25.10", default-features = false, features = ["png"] }
+rusqlite = { version = "0.43.0", features = ["bundled"] }
+tray-icon = "0.28.0"
+windows = { version = "0.101.0", features = ["Win32_Foundation", "Win32_System_Threading", "Win32_System_ProcessStatus", "Win32_System_Performance", "Win32_System_SystemInformation", "Win32_NetworkManagement_IpHelper", "Win32_NetworkManagement_Ndis", "Win32_Graphics_Dxgi", "Win32_Graphics_Dxgi_Common", "Win32_UI_Shell", "Win32_UI_WindowsAndMessaging", "Win32_Graphics_Gdi", "Win32_Storage_FileSystem", "Win32_System_LibraryLoader", "Win32_Security", "Win32_System_Power", "Win32_System_Registry", "Wdk_System_SystemInformation", "Wdk_Graphics_Direct3D", "Win32_System_WindowsProgramming", "Win32_System_Kernel", "Win32_System_IO", "Win32_System_Ioctl", "Win32_Networking_WinSock", "Win32_Graphics_Dwm", "Win32_System_Diagnostics_Etw", "Win32_System_Time", "Win32_UI_HiDpi"] }
+
+[build-dependencies]
+winresource = "0.1.34"
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = true
+
+[profile.dev.package."*"]
+opt-level = 2

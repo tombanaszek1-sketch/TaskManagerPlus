@@ -1,64 +1,56 @@
 Task Manager+ third-party notices
 =================================
 
-Task Manager+ itself is licensed under the MIT License (see LICENSE). It uses or distributes the
-following third-party components under their own licenses.
+Task Manager+ is licensed under the MIT License (see LICENSE). It ships or uses the components
+below under their own licenses.
 
 
-PawnIO driver installer (bundled, unmodified)
----------------------------------------------
-Project:  PawnIO, input-output driver by namazso
+PawnIO driver installer (embedded, unmodified)
+----------------------------------------------
+Project:  PawnIO by namazso
 Version:  2.2.0 (PawnIO_setup.exe, official release)
 Source:   https://github.com/namazso/PawnIO
 Releases: https://github.com/namazso/PawnIO.Setup/releases/tag/2.2.0
 License:  GNU General Public License version 2 or later (full text at the end of this file)
 
-The installer is distributed unmodified, as a separate program, so that CPU temperatures and
-mainboard sensors work without a separate download. Task Manager+ only runs it; the driver's
-complete source code is available at the address above.
+The installer is embedded unmodified and runs as a separate program so that CPU temperatures work
+without a separate download. The driver's complete source code is available at the address above.
 
 
-LibreHardwareMonitorLib
------------------------
-Source:  https://github.com/LibreHardwareMonitor/LibreHardwareMonitor
-License: Mozilla Public License 2.0 (https://www.mozilla.org/MPL/2.0/)
+PawnIO modules (assets/pawnio, unmodified)
+------------------------------------------
+Project: PawnIO.Modules by namazso
+Source:  https://github.com/namazso/PawnIO.Modules
+License: GNU Lesser General Public License version 2.1
+The compiled, signed modules are the ones distributed with LibreHardwareMonitorLib 0.9.6
+(https://github.com/LibreHardwareMonitor/LibreHardwareMonitor, MPL-2.0).
 
 
-Microsoft.Diagnostics.Tracing.TraceEvent
+Geist and Geist Mono fonts (assets/fonts)
+-----------------------------------------
+Copyright (c) 2023 Vercel, in collaboration with basement.studio
+License: SIL Open Font License 1.1 (assets/fonts/GEIST-LICENSE.txt)
+
+
+Lucide icon font (assets/fonts/lucide.ttf)
+------------------------------------------
+Source:  https://lucide.dev
+License: ISC (assets/fonts/LUCIDE-LICENSE.txt)
+
+
+Simple Icons vendor marks (assets/logos)
 ----------------------------------------
-Source:  https://github.com/microsoft/perfview
-License: MIT
+Source:  https://simpleicons.org
+License: CC0 1.0. The marks themselves are trademarks of their owners and are shown only to name
+the vendor of the hardware in your PC.
 
 
-Microsoft.Web.WebView2
-----------------------
-Source:  https://www.nuget.org/packages/Microsoft.Web.WebView2
-License: BSD-style license by Microsoft (https://www.nuget.org/packages/Microsoft.Web.WebView2/License)
-
-
-Microsoft.Data.Sqlite, System.Management, System.ServiceProcess.ServiceController, .NET runtime
------------------------------------------------------------------------------------------------
-Source:  https://github.com/dotnet
-License: MIT
-
-
-SQLite
-------
-Source:  https://sqlite.org
-License: Public domain
-
-
-Next.js, React, Motion, Lucide
-------------------------------
-Sources: https://github.com/vercel/next.js, https://github.com/facebook/react,
-         https://github.com/motiondivision/motion, https://github.com/lucide-icons/lucide
-License: MIT (Lucide: ISC)
-
-
-Inter and JetBrains Mono fonts
-------------------------------
-Sources: https://github.com/rsms/inter, https://github.com/JetBrains/JetBrainsMono
-License: SIL Open Font License 1.1
+Rust crates
+-----------
+eframe, egui, egui_extras (MIT OR Apache-2.0), windows (MIT OR Apache-2.0), rusqlite (MIT) with
+SQLite (public domain), tray-icon, muda and global-hotkey (MIT OR Apache-2.0), image
+(MIT OR Apache-2.0), winresource (MIT), and their dependencies under compatible permissive
+licenses. See Cargo.lock for the exact versions.
 
 
 =====================================================================================

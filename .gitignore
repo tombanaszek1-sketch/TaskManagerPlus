@@ -1,27 +1,21 @@
-# .NET
-bin/
-obj/
-*.user
-*.suo
-.vs/
-TestResults/
-artifacts/
+# Rust
+/target/
 
-# Node / Next.js
+# Build output and downloaded third-party installers
+/dist/
+/third-party/
+/artifacts/
+
+# Website (site/)
 node_modules/
-ui/.next/
-ui/out/
-ui/next-env.d.ts
+site/.next/
+site/out/
+site/next-env.d.ts
+site/AGENTS.md
+site/.unslop/
 *.tsbuildinfo
 
 # Local
 .env
 .env.*
 *.log
-
-# Website (site/)
-site/.next/
-site/out/
-site/next-env.d.ts
-site/AGENTS.md
-site/.unslop/

@@ -38,7 +38,7 @@ export function Hero() {
               <ArrowRight size={16} strokeWidth={2} className="transition-transform duration-150 group-hover:translate-x-0.5" />
             </a>
           </div>
-          <p className="mt-4 font-mono text-xs text-mute">.msi installer · portable .exe · .zip</p>
+          <p className="mt-4 font-mono text-xs text-mute">Portable .exe · .zip · written in Rust</p>
         </Enter>
         <div className="relative -mx-5 h-[52svh] min-h-80 sm:mx-0 lg:h-[78svh]" aria-hidden="true">
           <HeroVisual />

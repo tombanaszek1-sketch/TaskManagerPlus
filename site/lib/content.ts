@@ -2,7 +2,7 @@
 
 export const REPO = "https://github.com/tombanaszek1-sketch/TaskManagerPlus";
 export const DOWNLOAD = `${REPO}/releases/latest`;
-export const VERSION = "1.5.1";
+export const VERSION = "2.0.0";
 
 export const C = {
   canvas: "#07080A",
@@ -55,7 +55,7 @@ export const PROCESSES = [
 export const CHAPTERS = [
   { at: 0, n: "01", title: "Something is eating your CPU.", sub: "Windows shows 97 % and a list of names. Not what they are doing." },
   { at: 6, n: "02", title: "See every device.", sub: "CPU, every GPU engine, memory, each disk and network adapter, live." },
-  { at: 10, n: "03", title: "Stays on top. Even mid-game.", sub: "A click-through overlay with five gauges that sits over fullscreen games." },
+  { at: 10, n: "03", title: "Stays on top. Even mid-game.", sub: "A click-through overlay with FPS, temperatures and load over windowed and borderless games." },
   { at: 14.5, n: "04", title: "Every device. Every process.", sub: "For each device the programs using it, down to per-process disk and network traffic." },
   { at: 19, n: "05", title: "Flags what shouldn't run.", sub: "Every program is signature checked. Unsigned, broken or odd ones are marked red." },
   { at: 24, n: "06", title: "Remembers every minute.", sub: "History of every resource, recorded each minute, even with the window closed." },
@@ -82,19 +82,18 @@ export const FEATURES = {
 };
 
 export const INSTALL = [
-  { file: ".msi", label: "Installer", note: "Start menu shortcut, updates older versions, installs the temperature driver." },
-  { file: ".exe", label: "Portable", note: "One file. Run it from anywhere, nothing to install." },
+  { file: ".exe", label: "Portable", note: "One 13 MB file. Run it from anywhere, nothing to install." },
   { file: ".zip", label: "Portable, zipped", note: "The same exe, for networks that block .exe downloads." },
 ];
 
 export const FAQ = [
   {
     q: "Why does it ask for administrator rights?",
-    a: "Per-process network and disk data, services and ending elevated processes all need them. Without them Windows hides those numbers from every program.",
+    a: "Temperatures, per-app disk and network, the FPS counter and ending protected processes all need them. Without them Windows hides those numbers from every program.",
   },
   {
     q: "Does it send anything over the internet?",
-    a: "No telemetry. The only network traffic is a ping to your router and to 1.1.1.1, so the network page can show your latency. Settings and history stay in %LOCALAPPDATA%\\TaskManagerPlus.",
+    a: "No. Task Manager+ makes no network connections and collects no telemetry. Settings and history stay on your PC in %APPDATA% and %LOCALAPPDATA%\\TaskManagerPlus.",
   },
   {
     q: "Windows SmartScreen warns me. Is it safe?",
@@ -102,10 +101,14 @@ export const FAQ = [
   },
   {
     q: "How do I get CPU temperatures?",
-    a: "They need the open-source PawnIO driver. The MSI installs it, the portable exe offers a one-click button in the app.",
+    a: "They need the open-source PawnIO driver. It ships inside the exe and installs itself on the first start as administrator.",
   },
   {
     q: "Does the overlay cost frames in games?",
-    a: "The overlay is a native click-through window, not a browser. Performance mode also renders the main window without the graphics card.",
+    a: "The overlay is a plain Windows window that redraws once per second. The whole app uses about 0.1 % CPU while idle.",
+  },
+  {
+    q: "What changed in 2.0?",
+    a: "Task Manager+ was rewritten in Rust. It no longer needs .NET or an embedded browser, starts at once and uses a fraction of the CPU and memory. New are the FPS counter, an overlay you can configure, calmer process lists and color designs.",
   },
 ];

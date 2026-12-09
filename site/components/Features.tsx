@@ -83,7 +83,7 @@ export function Features() {
             </div>
           </Card>
 
-          <Card icon={GaugeIcon} title="Overlay for games" sub="Five gauges in a click-through window that stays on top of fullscreen games." className="lg:col-span-5">
+          <Card icon={GaugeIcon} title="Overlay for games" sub="FPS, temperatures and load in a click-through window over windowed and borderless games." className="lg:col-span-5">
             <div className="flex h-full min-h-40 items-center justify-center rounded-2xl border border-hairline bg-surface p-4">
               <div className="flex flex-wrap justify-center gap-4 rounded-2xl border border-hairline bg-card/80 px-4 py-3">
                 {GAUGES.map((g) => (
