@@ -2,6 +2,7 @@
 
 [![Release](https://img.shields.io/github/v/release/tombanaszek1-sketch/TaskManagerPlus?style=flat-square)](https://github.com/tombanaszek1-sketch/TaskManagerPlus/releases/latest)
 [![Downloads](https://img.shields.io/github/downloads/tombanaszek1-sketch/TaskManagerPlus/total?style=flat-square)](https://github.com/tombanaszek1-sketch/TaskManagerPlus/releases)
+[![CI](https://img.shields.io/github/actions/workflow/status/tombanaszek1-sketch/TaskManagerPlus/ci.yml?branch=main&style=flat-square&label=build)](https://github.com/tombanaszek1-sketch/TaskManagerPlus/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](LICENSE)
 
 A small, fast task manager for Windows 10 and 11, written in Rust. It shows what every app costs your PC, reads CPU, GPU and SSD temperatures, puts an FPS overlay over your games and keeps a 30-day history. One 13 MB exe, no installer, about 0.1 % CPU while idle.
